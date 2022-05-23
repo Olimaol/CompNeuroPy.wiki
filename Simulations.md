@@ -1,7 +1,7 @@
 # Create a simulation
-A CompNeuroPy-simulation can be created using the `generate_simulation` object. Similar to the `generate_model` object, a function must be defined that contains the actual simulation (the `simulation_function`) and the generate_simulation object adds a clear framework.
+A CompNeuroPy-simulation can be created using the `generate_simulation` object. Similar to the `generate_model` object, a function must be defined that contains the actual simulation (the `simulation_function`) and the generate_simulation object adds a clear framework. A CompNeuroPy-simulation is first initialized and can then be run multiple times.
 
-## Arguments of the `generate_simulaiton` object:
+## Arguments of the `generate_simulation` object:
 * `simulation_function`: _function_ || python function in which the simulation is defined
 * `simulation_kwargs`: _dictionary_ || _optional, default=None_ || a dictionary with the arguments of the simulaiton_function (e.g. names of model compartments or simulation parameters)
 * `name`: _string_ || _optional, default="simulation{+sim_number}"_ || name of the simulation
@@ -18,3 +18,12 @@ A CompNeuroPy-simulation can be created using the `generate_simulation` object. 
                                     kwargs_warning=True)                            ### should a warning be printed if simulation kwargs change in future runs
 </code></pre>
 A more detailed example is available in the _examples/_ folder of the source code.
+
+## Attributes and functions provided by the `generate_simulation` object:
+* `.name`: _string_ || defined name of the simulation
+* `.description`: _string_ || defined description of the simulation
+* `.start`: _list (len = nr of runs)_ || start simulation times in ms for each run
+* `.end`: _list (len = nr of runs)_ || end simulation times in ms for each run
+* `.info`: _list (len = nr of runs)_ || return values of the simulation_function for each run
+* `.kwargs`: _list (len = nr of runs)_ || simulation_kwargs used for each run
+* `.run()`: _function_ || runs the simulation_function, uses initial simulaiton_kwargs or new ones (given as function arguments as dict)
