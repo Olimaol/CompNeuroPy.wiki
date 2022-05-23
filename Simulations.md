@@ -26,4 +26,37 @@ A more detailed example is available in the _examples/_ folder of the source cod
 * `.end`: _list (len = nr of runs)_ || end simulation times in ms for each run
 * `.info`: _list (len = nr of runs)_ || return values of the simulation_function for each run
 * `.kwargs`: _list (len = nr of runs)_ || simulation_kwargs used for each run
-* `.run()`: _function_ || runs the simulation_function, uses initial simulaiton_kwargs or new ones (given as function arguments as dict)
+* `.run()`: _function_ || runs the simulation_function, uses initial simulation_kwargs or new ones (given as function argument as dict)
+
+## Simulation_functions
+Just define a classic ANNarchy simulation in a function. Tip: create smaller simulations, which can be combined into larger ones. Within the functions, the ANNarchy functions get_population() and get_projection() can be used to access the populations and projections using the population and projection names provided by the CompNeuroPy model (pass single names or CompNeuroPy model as argument to the simulation function).
+
+### An example:
+<pre><code>from ANNarchy import simulate, get_population
+
+def current_step(pop, t1=500, t2=500, a1=0, a2=100):
+    """
+        stimulates a given population in two periods with two input currents
+        
+        pop: population name of population, which should be stimulated with input current
+             neuron model of population has to contain "I_app" as input current in pA
+        t1/t2: times in ms before/after current step
+        a1/a2: current amplitudes before/after current step in pA
+    """
+    
+    ### save prev input current
+    I_prev = get_population(pop).I_app
+    
+    ### first/pre current step simulation
+    get_population(pop).I_app = a1
+    simulate(t1)
+    
+    ### second/post current step simulation
+    get_population(pop).I_app = a2
+    simulate(t2)
+    
+    ### reset input current to previous value
+    get_population(pop).I_app = I_prev
+    
+    return {'duration':t1+t2}
+</code></pre>
