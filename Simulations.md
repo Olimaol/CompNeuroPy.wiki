@@ -77,8 +77,8 @@ As described above, new simulation_kwargs can be passed to the run() function of
 <pre><code>req1 = {'req':req_pop_attr, 'pop':"simulation_kwargs.model1.populations", 'attr':'I'}
 req2 = {'req':req_pop_attr, 'pop':"simulation_kwargs.model2.populations", 'attr':'v'}
 my_two_model_simulation = generate_simulation(simulation_kwargs={'model1'=my_model, 'model2'=my_other_model, 'parameter':5},
-                    ...
-                    requirements=[req1, req2])
+                                              ...
+                                              requirements=[req1, req2])
 ...
 my_two_model_simulation.run({'model1'=my_third_model})
 </code></pre>
