@@ -25,12 +25,12 @@ One can create a CompNeuroPy-model using the `generate_model` object. The `gener
 A more detailed example is available in the _examples/_ folder of the source code.
 
 ## Attributes and functions provided by the `generate_model` object:
-* `model.name`: _string_ || defined name of the model
-* `model.description`: _string_ || defined description of the model
-* `model.populations`: _list of strings_ || names of all populations of the model
-* `model.projections`: _list of strings_ || names of all projections of the model
-* `model.create()`: _function_ || creates the model (runs model_creation_function), takes the compilation folder name as argument, if not given the folder from the model initialization is used, takes do_compile as argument (True/False)
-* `model.compile()`: _function_ || compiles the model (and all models created before), takes the compilation folder name as argument, if not given the folder from the model initialization is used, it will fail if model is not created
+* `.name`: _string_ || defined name of the model
+* `.description`: _string_ || defined description of the model
+* `.populations`: _list of strings_ || names of all populations of the model
+* `.projections`: _list of strings_ || names of all projections of the model
+* `.create()`: _function_ || creates the model (runs model_creation_function), takes the compilation folder name as argument, if not given the folder from the model initialization is used, takes do_compile as argument (True/False)
+* `.compile()`: _function_ || compiles the model (and all models created before), takes the compilation folder name as argument, if not given the folder from the model initialization is used, it will fail if model is not created
 
 
 
