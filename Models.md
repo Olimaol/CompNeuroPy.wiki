@@ -4,7 +4,7 @@ One can create a CompNeuroPy-model using the `generate_model` object. The `gener
 2. **model creation**: create the ANNarchy objects (populations, projections), i.e., run the `model_creation function`
 3. **model compilation**: compile all created models
 
-## The `generate_model` object takes the following arguments:
+## Arguments of the `generate_model` object:
 * `model_creation_function`: _function_ || python function in which the populations and projections of the ANNarchy model are defined
 * `model_kwargs`: _dictionary_ || _optional, default=None_ || a dictionary with the arguments of the model_creation_function
 * `name`: _string_ || _optional, default="model"_ || name for the model
@@ -24,7 +24,7 @@ One can create a CompNeuroPy-model using the `generate_model` object. The `gener
 </code></pre>
 A more detailed example is available in the _examples/_ folder of the source code.
 
-## The `generate_model` object provides following variables/functions:
+## Attributes and functions provided by the `generate_model` object:
 * `model.name`: _string_ || defined name of the model
 * `model.description`: _string_ || defined description of the model
 * `model.populations`: _list of strings_ || names of all populations of the model
