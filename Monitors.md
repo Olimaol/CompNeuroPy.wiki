@@ -16,9 +16,7 @@ In CompNeuroPy, recordings are divided into so-called chunks and periods. Chunks
 At the beginning the monitors do not start automatically which is why the start() function must be called at least once. The start() function can also be used to resume paused recordings. With the function pause() recordings are paused. The function reset() resets the model to the compile state and starts a new chunk for the recordings (an end of a chunk is also always an end of a period). After calling reset() the monitors remain in their current mode (active or paused).
 
 ### An example:
-<pre><code>mon = Monitors(monitor_dictionary)
-
-### first chunk, one period
+<pre><code>### first chunk, one period
 simulate(100) # 100 ms not recorded
 mon.start()   # start all monitors
 simulate(100) # 100 ms recorded
