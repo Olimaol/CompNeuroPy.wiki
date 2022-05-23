@@ -58,5 +58,30 @@ def current_step(pop, t1=500, t2=500, a1=0, a2=100):
     ### reset input current to previous value
     get_population(pop).I_app = I_prev
     
+    ### return some additional information which could be usefull
     return {'duration':t1+t2}
 </code></pre>
+
+## Requirements
+In order to perform a simulation with a model, the models must almost always fulfill certain requirements. For example, if the input current of a population is to be set, this population (or the neuron model) must of course have the corresponding variable. Such preconditions can be tested in advance with simulation_requirements-objects. These only need to contain a function run() to test the requirements (if requirements are not met, cause an error). In CompNeuroPy predefined simulation_requirements-objects are available (CompNeuroPy/simulation_requirements; currently only req_pop_attr). In the `generate_simulation` object, the requirements are passed as arguments in a list (see above). Each requirement (list entry) must be defined as a dictionary.
+
+Here two requirements are defined (both req_pop_attr). All populations of my_model should contain the attribute (variable or parameter) 'I' and all populations of my_other_model should contain the attribute 'v':
+
+<pre><code>req1 = {'req':req_pop_attr, 'pop':my_model.populations, 'attr':'I'}
+req2 = {'req':req_pop_attr, 'pop':my_other_model.populations, 'attr':'v'}
+my_two_model_simulation = generate_simulation(...requirements=[req1, req2])
+</code></pre>
+
+As described above, new simulation_kwargs can be passed to the run() function of a `generate_simulation` object. Thus, one could initially pass a particular model as simulation_kwargs and for a later run pass a different model. If the requirements are defined as shown above, it is not tested again whether the new model (e.g. my_third_model) also fulfills the requirements (because the requirements were defined for my_model and my_other_model). To work around this, an argument for a simulation_requirements-object can also be linked to a simulation_kwargs. Thus, if new simulation_kwargs are used, also the simulation_requirements argumetns adapt. This can be done using a string, as shown in this example:
+
+<pre><code>req1 = {'req':req_pop_attr, 'pop':"simulation_kwargs.model1.populations", 'attr':'I'}
+req2 = {'req':req_pop_attr, 'pop':"simulation_kwargs.model2.populations", 'attr':'v'}
+my_two_model_simulation = generate_simulation(simulation_kwargs={'model1'=my_model, 'model2'=my_other_model, 'parameter':5},
+                    ...
+                    requirements=[req1, req2])
+...
+my_two_model_simulation.run({'model1'=my_third_model})
+</code></pre>
+
+Due to the string "simulation_kwargs.model1.populations" the pop argument of req1 is now linked to model1 (defined in the simulation_kwargs). Thus, in the run where a different model (my_third_model) is used for model1, req1 is automatically performed for the new model1.
+
