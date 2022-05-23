@@ -1,12 +1,12 @@
 # Create a simulation
-A CompNeuroPy-simulation can be created using the `generate_simulation` object. Similar to the `generate_model` object, a function must be defined that contains the actual simulation (the `simulation_function`) and the generate_simulation object adds a clear framework. A CompNeuroPy-simulation is first initialized and can then be run multiple times.
+A CompNeuroPy-simulation can be created using the `generate_simulation` object. Similar to the `generate_model` object, a function must be defined that contains the actual simulation (the `simulation_function`) and the `generate_simulation` object adds a clear framework. A CompNeuroPy-simulation is first initialized and can then be run multiple times.
 
 ## Arguments of the `generate_simulation` object:
 * `simulation_function`: _function_ || python function in which the simulation is defined
 * `simulation_kwargs`: _dictionary_ || _optional, default=None_ || a dictionary with the arguments of the simulaiton_function (e.g. names of model compartments or simulation parameters)
 * `name`: _string_ || _optional, default="simulation{+sim_number}"_ || name of the simulation
 * `description`: _string_ || _optional, default="" || a short description of the simulation
-* `requirements`: _list_ || _optional, default=None || list with requirements objects
+* `requirements`: _list_ || _optional, default=None || list with simulation_requirements objects
 * `kwargs_warning`: _bool_ || _optional, default=True || if the simulation is run with simulation_kwargs different from the initial ones, a warning is printed (only if kwargs_warning==True) that the requirements may not be fulfilled anymore
 
 ### An example:
@@ -29,7 +29,7 @@ A more detailed example is available in the _examples/_ folder of the source cod
 * `.run()`: _function_ || runs the simulation_function, uses initial simulation_kwargs or new ones (given as function argument as dict)
 
 ## Simulation_functions
-Just define a classic ANNarchy simulation in a function. Tip: create smaller simulations, which can be combined into larger ones. Within the functions, the ANNarchy functions get_population() and get_projection() can be used to access the populations and projections using the population and projection names provided by the CompNeuroPy model (pass single names or CompNeuroPy model as argument to the simulation function).
+Just define a classic ANNarchy simulation in a function. Tip: create smaller simulations, which can be combined into larger ones. Within the functions, the ANNarchy functions _get_population()_ and _get_projection()_ can be used to access the populations and projections using the population and projection names provided by the CompNeuroPy model (pass single names or CompNeuroPy model as argument to the simulation function).
 
 ### An example:
 <pre><code>from ANNarchy import simulate, get_population
@@ -63,25 +63,25 @@ def current_step(pop, t1=500, t2=500, a1=0, a2=100):
 </code></pre>
 
 ## Requirements
-In order to perform a simulation with a model, the models must almost always fulfill certain requirements. For example, if the input current of a population is to be set, this population (or the neuron model) must of course have the corresponding variable. Such preconditions can be tested in advance with simulation_requirements-objects. These only need to contain a function run() to test the requirements (if requirements are not met, cause an error). In CompNeuroPy predefined simulation_requirements-objects are available (CompNeuroPy/simulation_requirements; currently only req_pop_attr). In the `generate_simulation` object, the requirements are passed as arguments in a list (see above). Each requirement (list entry) must be defined as a dictionary.
+In order to perform simulations with models, the models must almost always fulfill certain requirements. For example, if the input current of a population is to be set, this population (or the neuron model) must of course have the corresponding variable. Such preconditions can be tested in advance with `simulation_requirements` objects. These only need to contain a function _run()_ to test the requirements (if requirements are not met, cause an error). In CompNeuroPy predefined `simulation_requirements` objects are available (CompNeuroPy/simulation_requirements; currently only _req_pop_attr_). In the `generate_simulation` object, the requirements are passed as arguments in a list (see above). Each requirement (list entry) must be defined as a dictionary.
 
-Here two requirements are defined (both req_pop_attr). All populations of my_model should contain the attribute (variable or parameter) 'I' and all populations of my_other_model should contain the attribute 'v':
+Here two requirements are defined (both _req_pop_attr_). All populations of _my_model_ should contain the attribute (variable or parameter) _'I'_ and all populations of _my_other_model_ should contain the attribute _'v'_:
 
 <pre><code>req1 = {'req':req_pop_attr, 'pop':my_model.populations, 'attr':'I'}
 req2 = {'req':req_pop_attr, 'pop':my_other_model.populations, 'attr':'v'}
 my_two_model_simulation = generate_simulation(...requirements=[req1, req2])
 </code></pre>
 
-As described above, new simulation_kwargs can be passed to the run() function of a `generate_simulation` object. Thus, one could initially pass a particular model as simulation_kwargs and for a later run pass a different model. If the requirements are defined as shown above, it is not tested again whether the new model (e.g. my_third_model) also fulfills the requirements (because the requirements were defined for my_model and my_other_model). To work around this, an argument for a simulation_requirements-object can also be linked to a simulation_kwargs. Thus, if new simulation_kwargs are used, also the simulation_requirements argumetns adapt. This can be done using a string, as shown in this example:
+As described above, new simulation_kwargs can be passed to the _run()_ function of a `generate_simulation` object. Thus, one could initially pass a particular model as simulation_kwargs and for a later run pass a different model. If the requirements are defined as shown above, it is not tested again whether the new model (e.g. _my_third_model_) also fulfills the requirements (because the requirements were defined for _my_model_ and _my_other_model_). To work around this, an argument for a `simulation_requirements` object can also be linked to a simulation_kwargs entry. Thus, if new simulation_kwargs are used, also the simulation_requirements arguments adapt. This can be done using a string, as shown in this example:
 
 <pre><code>req1 = {'req':req_pop_attr, 'pop':"simulation_kwargs.model1.populations", 'attr':'I'}
 req2 = {'req':req_pop_attr, 'pop':"simulation_kwargs.model2.populations", 'attr':'v'}
-my_two_model_simulation = generate_simulation(simulation_kwargs={'model1'=my_model, 'model2'=my_other_model, 'parameter':5},
+my_two_model_simulation = generate_simulation(simulation_kwargs={'model1':my_model, 'model2':my_other_model, 'parameter':5},
                                               ...
                                               requirements=[req1, req2])
 ...
-my_two_model_simulation.run({'model1'=my_third_model})
+my_two_model_simulation.run({'model1':my_third_model})
 </code></pre>
 
-Due to the string "simulation_kwargs.model1.populations" the pop argument of req1 is now linked to model1 (defined in the simulation_kwargs). Thus, in the run where a different model (my_third_model) is used for model1, req1 is automatically performed for the new model1.
+Due to the string "simulation_kwargs.model1.populations" the _pop_ argument of _req1_ is now linked to _model1_ (defined in the simulation_kwargs). Thus, in the run where a different model (_my_third_model_) is used for _model1_, _req1_ is automatically tested for the new _model1_.
 
