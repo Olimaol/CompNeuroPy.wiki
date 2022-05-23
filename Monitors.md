@@ -1,0 +1,36 @@
+# Create Monitors
+CompNeuroPy provides a `Monitors` object that can be used to easily create and control multiple ANNarchy monitors at once. To create a `Monitors` object, all that is needed is a monitors_dictionary that defines which variables should be recorded for each model component (currently only populations are supported as components).
+
+Here the variables _v_ and _spike_ should be recorded of the population with the name _"my_pop1"_ and the variable _v_ should be recorded from the population with the name _"my_pop2"_:
+
+<pre><code>monitor_dictionary = {'pop;my_pop1':['v', 'spike'], 'pop;my_pop2':['v']}
+mon = Monitors(monitor_dictionary)
+</code></pre>
+
+The keys of the monitor_dictionary consist of a component-type (here pop) and the name of the component. The values of the monitor_dictionary are lists of all the variables which should be recorded from the corresponding components. The names of components (populations, projections) can be provided by a CompNeuroPy model.
+
+# Use Monitors
+## Chunks and periods
+In CompNeuroPy, recordings are divided into so-called chunks and periods. Chunks are simulation sections which are separated by model resets. A chunk can consist of several periods. A period represents the time span between start and pause of a monitor recording. To divide a simulation into chunks and periods, the monitors object provides the three functions start(), pause() and reset().
+
+At the beginning the monitors do not start automatically which is why the start() function must be called at least once. The start() function can also be used to resume paused recordings. With the function pause() recordings are paused. The function reset() resets the model to the compile state and starts a new chunk for the recordings (an end of a chunk is also always an end of a period). After calling reset() the monitors remain in their current mode (active or paused).
+
+### An example:
+<pre><code>mon = Monitors(monitor_dictionary)
+
+### first chunk, one period
+simulate(100) # 100 ms not recorded
+mon.start()   # start all monitors
+simulate(100) # 100 ms recorded
+
+### second chunk, two periods
+mon.reset()   # model reset, beginning of new chunk
+simulate(100) # 100 ms recorded (monitors were active before reset --> still active)
+mon.pause()   # pause all monitors
+simulate(100) # 100 ms not recorded
+mon.start()   # start all monitors
+simulate(100) # 100 ms recorded
+</code></pre>
+
+
+## Get recordings and recording times
