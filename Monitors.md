@@ -62,36 +62,30 @@ A full example is available in the _examples/_ folder of the source code.
 # Plot recordings
 To get a quick overview of the recordings, CompNeuroPy provides the plot_recordings function.
 
-`CompNeuroPy.plot_recordings(figname, recordings, time_lim, idx_lim, shape, plan, dpi=300)`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Saves a Figure in which various recordings are plotted in separate subplots.  
-&nbsp;&nbsp;&nbsp;&nbsp;  
-&nbsp;&nbsp;&nbsp;&nbsp; Parameters:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; figname: _string_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Name for saving the figure (with directory), e.g. results/my_figure.png  
-&nbsp;&nbsp;&nbsp;&nbsp;  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; recordings: _dictionary_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A CompNeuroPy recordings dictionary.  
-&nbsp;&nbsp;&nbsp;&nbsp;  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; time_lim: _list_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Defines the x-axis for all subplots. List contains start and end time in ms.  
-&nbsp;&nbsp;&nbsp;&nbsp;  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; idx_lim: _list_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; List contains the start and end index of the recording arrays which represent the start and end times in ms.  
-&nbsp;&nbsp;&nbsp;&nbsp;  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; shape: _list_ or _tuple_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Defines the subplot arrangement e.g. (3,2) = 3 rows, 2 columns  
-&nbsp;&nbsp;&nbsp;&nbsp;  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; plan: _list_ of _strings_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Defines which recordings are plotted in which subplot and how.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Entries of the list have the structure: "subplot_nr;model_component_name;variable_to_plot;format", e.g. "1,my_pop1;v;line".  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; possible _formats_:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if variable_to_plot == spike:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "raster": plots a raster plot  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "raster;style": style can be a color to set the color of the raster plot dots, e.g.: "raster;blue", complete string: "1,my_pop1;spike;raster;blue"  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "mean": plots average firing rate of population  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "hybrid": plots average firing rate of population with raster plot in background  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "single": for populations wiht only one neuron, each spike = vertical line  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "single;style": style can be a color to set the color of the vertical lines, e.g.: "single;blue", complete string: "1,my_pop1;spike;single;blue"  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "line": print the recorded variable as line plot, each neuron = own line
-   
+* **CompNeuroPy.plot_recordings(figname, recordings, time_lim, idx_lim, shape, plan, dpi=300)**:
+    * Saves a Figure in which various recordings are plotted in separate subplots.
+    * Parameters:
+        * figname: _string_
+            * Name for saving the figure (with directory), e.g. results/my_figure.png
+        * recordings: _dictionary_
+            * A CompNeuroPy recordings dictionary.
+        * time_lim: _list_
+            * Defines the x-axis for all subplots. List contains start and end time in ms.
+        * idx_lim: _list_
+            * List contains the start and end index of the recording arrays which represent the start and end times in ms.
+        * shape: _list_ or _tuple_
+            * Defines the subplot arrangement e.g. (3,2) = 3 rows, 2 columns
+        * plan: _list_ of _strings_
+            * Defines which recordings are plotted in which subplot and how. Entries of the list have the structure: "subplot_nr;model_component_name;variable_to_plot;format", e.g. "1,my_pop1;v;line".
+            * possible _formats_:
+                * if variable_to_plot == spike:
+                    * "raster": plots a raster plot
+                        * "raster;style": style can be a color to set the color of the raster plot dots, e.g.: "raster;blue", complete string: "1,my_pop1;spike;raster;blue"
+                    * "mean": plots average firing rate of population
+                    * "hybrid": plots average firing rate of population with raster plot in background
+                    * "single": for populations wiht only one neuron, each spike = vertical line
+                        * "single;style": style can be a color to set the color of the vertical lines, e.g.: "single;blue", complete string: "1,my_pop1;spike;single;blue"
+                * else:
+                    * "line": print the recorded variable as line plot, each neuron = own line
+        * dpi: _int_, optional, default=300
+            * The dpi of the saved figure
