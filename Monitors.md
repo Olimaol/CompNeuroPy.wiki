@@ -32,7 +32,7 @@ simulate(100) # 100 ms recorded
 
 
 ## Get recordings and recording times
-The recordings can be obtained from the `Monitors` object using the _get_recordings()_ function. This returns a list of dictionaries (one for each chunk). The dictionaries contain the recorded data defined at the `Monitors` object initialization with the monitor_dictionary. In the results dictionaries the keys have the following structure: "component_name;variable"; the corresponding dictionary values are the recordings of the respective variable.
+The recordings can be obtained from the `Monitors` object using the _get_recordings()_ function. This returns a list of dictionaries (one for each chunk). The dictionaries contain the recorded data defined with the monitor_dictionary at the `Monitors` object initialization. In the results dictionaries the keys have the following structure: "component_name;variable"; the corresponding dictionary values are the recordings of the respective variable.
 
 ### An example:
 <pre><code>
