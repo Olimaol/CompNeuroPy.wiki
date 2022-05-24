@@ -11,9 +11,9 @@ The keys of the monitor_dictionary consist of a component-type (here pop) and th
 
 # Use Monitors
 ## Chunks and periods
-In CompNeuroPy, recordings are divided into so-called chunks and periods. Chunks are simulation sections which are separated by model resets. A chunk can consist of several periods. A period represents the time span between start and pause of a monitor recording. To divide a simulation into chunks and periods, the monitors object provides the three functions start(), pause() and reset().
+In CompNeuroPy, recordings are divided into so-called chunks and periods. Chunks are simulation sections which are separated by model resets. A chunk can consist of several periods. A period represents the time span between start and pause of a monitor recording. To divide a simulation into chunks and periods, the `Monitors` object provides the three functions _start()_, _pause()_ and _reset()_.
 
-At the beginning the monitors do not start automatically which is why the start() function must be called at least once. The start() function can also be used to resume paused recordings. With the function pause() recordings are paused. The function reset() resets the model to the compile state and starts a new chunk for the recordings (an end of a chunk is also always an end of a period). After calling reset() the monitors remain in their current mode (active or paused).
+At the beginning of a simulation the monitors do not start automatically which is why the _start()_ function must be called at least once. The _start()_ function can also be used to resume paused recordings. With the function _pause()_ recordings are paused. The function _reset()_ resets the model to the compile state and starts a new chunk for the recordings (an end of a chunk is also always an end of a period). After calling _reset()_ the monitors remain in their current mode (active or paused).
 
 ### An example:
 <pre><code>### first chunk, one period
@@ -32,3 +32,11 @@ simulate(100) # 100 ms recorded
 
 
 ## Get recordings and recording times
+The recordings can be obtained from the `Monitors` object using the _get_recordings()_ function. This returns a list of dictionaries (one for each chunk). The dictionaries contain the recorded data defined at the `Monitors` object initialization with the monitor_dictionary. In the results dictionaries the keys have the following structure: "component_name;variable"; the corresponding dictionary values are the recordings of the respective variable.
+
+### An example:
+<pre><code>
+recordings = mon.get_recordings()
+y1 = recordings[0]['my_pop1;v'] ### variable v of my_pop1 from 1st chunk
+y2 = recordings[1]['my_pop1;v'] ### variable v of my_pop1 from 2nd chunk
+</code></pre>
