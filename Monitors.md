@@ -31,7 +31,7 @@ simulate(100) # 100 ms recorded
 </code></pre>
 
 
-## Get recordings and recording times
+## Get recordings
 The recordings can be obtained from the `Monitors` object using the _get_recordings()_ function. This returns a list of dictionaries (one for each chunk). The dictionaries contain the recorded data defined with the monitor_dictionary at the `Monitors` object initialization. In the results dictionaries the keys have the following structure: "component_name;variable"; the corresponding dictionary values are the recordings of the respective variable.
 
 ### An example:
@@ -40,6 +40,7 @@ y1 = recordings[0]['my_pop1;v'] ### variable v of my_pop1 from 1st chunk
 y2 = recordings[1]['my_pop1;v'] ### variable v of my_pop1 from 2nd chunk
 </code></pre>
 
+## Get recording times
 In addition to the recordings themselves, recording times can also be obtained from the `Monitors` object, which are very useful for later analyses. With the function _get_recording_times()_ of the `Monitors` object a `recording_times` object can be obtained. This provides the following functions:
 * `.time_lims(chunk=None, period=None, compartment=None)`: _function_
    * Returns the start and end times in ms of recording of a specific chunk (by default first chunk), period (by default start of first period of chunk and end of last period of chunk) and compartment (by default first compartment from `Monitors` object)
@@ -48,6 +49,12 @@ In addition to the recordings themselves, recording times can also be obtained f
 * `.all()`: _function_
    * Returns a list with dictionaries (one for each chunk) which include all recording times of the corresponding chunk (for all model components and periods).
 
-### An example:
+For example, if one wants to get the times for recordings from the second period of the second chunk (the simulation timestep which defines the indizes was 0.1 ms in this simulation):
 <pre><code>recording_times = mon.get_recording_times()
+start_time = recording_times.time_lims(chunk=1, period=1)[0] ### 200 ms
+start_idx  = recording_times.idx_lims(chunk=1, period=1)[0]  ### 1000
+end_time   = recording_times.time_lims(chunk=1, period=1)[1] ### 300 ms
+end_idx    = recording_times.idx_lims(chunk=1, period=1)[1]  ### 2000
 </code></pre>
+
+A full example is available in the _examples/_ folder of the source code.
