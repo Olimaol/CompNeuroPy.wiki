@@ -43,11 +43,11 @@ y2 = recordings[1]['my_pop1;v'] ### variable v of my_pop1 from 2nd chunk
 
 In addition to the recordings themselves, recording times can also be obtained from the `Monitors` object, which are very useful for later analyses. With the function _get_recording_times()_ of the `Monitors` object a `recording_times` object can be obtained. This provides the following functions:
 * `.time_lims(chunk=None, period=None, compartment=None)`: _function_
-> * Returns the start and end times in ms of recording of a specific chunk (by default first chunk), period (by default start of first period of chunk and end of last period of chunk) and compartment (by default first compartment from `Monitors` object)
+   * Returns the start and end times in ms of recording of a specific chunk (by default first chunk), period (by default start of first period of chunk and end of last period of chunk) and compartment (by default first compartment from `Monitors` object)
 * `.idx_lims(chunk=None, period=None, compartment=None)`: _function_
-> * Returns the indizes (of the arrays containing the recordings) of start and end of recording of a specific chunk (by default first chunk), period (by default start of first period of chunk and end of last period of chunk) and compartment (by default first compartment from `Monitors` object)
+   * Returns the indizes (of the arrays containing the recordings) of start and end of recording of a specific chunk (by default first chunk), period (by default start of first period of chunk and end of last period of chunk) and compartment (by default first compartment from `Monitors` object)
 * `.all()`: _function_
-> * Returns a list with dictionaries (one for each chunk) which include all recording times of the corresponding chunk (for all model components and periods).
+   * Returns a list with dictionaries (one for each chunk) which include all recording times of the corresponding chunk (for all model components and periods).
 
 ### An example:
 <pre><code>
