@@ -35,8 +35,7 @@ simulate(100) # 100 ms recorded
 The recordings can be obtained from the `Monitors` object using the _get_recordings()_ function. This returns a list of dictionaries (one for each chunk). The dictionaries contain the recorded data defined with the monitor_dictionary at the `Monitors` object initialization. In the results dictionaries the keys have the following structure: "component_name;variable"; the corresponding dictionary values are the recordings of the respective variable.
 
 ### An example:
-<pre><code>
-recordings = mon.get_recordings()
+<pre><code>recordings = mon.get_recordings()
 y1 = recordings[0]['my_pop1;v'] ### variable v of my_pop1 from 1st chunk
 y2 = recordings[1]['my_pop1;v'] ### variable v of my_pop1 from 2nd chunk
 </code></pre>
@@ -50,6 +49,5 @@ In addition to the recordings themselves, recording times can also be obtained f
    * Returns a list with dictionaries (one for each chunk) which include all recording times of the corresponding chunk (for all model components and periods).
 
 ### An example:
-<pre><code>
-recording_times = mon.get_recording_times()
+<pre><code>recording_times = mon.get_recording_times()
 </code></pre>
