@@ -7,13 +7,13 @@ Here the variables _v_ and _spike_ should be recorded of the population with the
 mon = Monitors(monitor_dictionary)
 </code></pre>
 
-The keys of the monitor_dictionary consist of a component-type (here pop) and the name of the component. The values of the monitor_dictionary are lists of all the variables which should be recorded from the corresponding components. The names of components (populations, projections) can be provided by a CompNeuroPy model.
+The keys of the monitor_dictionary consist of a component-type (here "pop") and the name of the component (here _"my_pop1"_ and _"my_pop2"_). The values of the monitor_dictionary are lists of all the variables which should be recorded from the corresponding components. The names of components (populations, projections) can be provided by a CompNeuroPy model.
 
 # Use Monitors
 ## Chunks and periods
 In CompNeuroPy, recordings are divided into so-called chunks and periods. Chunks are simulation sections which are separated by model resets. A chunk can consist of several periods. A period represents the time span between start and pause of a monitor recording. To divide a simulation into chunks and periods, the `Monitors` object provides the three functions _start()_, _pause()_ and _reset()_.
 
-At the beginning of a simulation the monitors do not start automatically which is why the _start()_ function must be called at least once. The _start()_ function can also be used to resume paused recordings. With the function _pause()_ recordings are paused. The function _reset()_ resets the model to the compile state and starts a new chunk for the recordings (an end of a chunk is also always an end of a period). After calling _reset()_ the monitors remain in their current mode (active or paused).
+At the beginning of a simulation the monitors do not start automatically which is why the _start()_ function must be called at least once. The _start()_ function can also be used to resume paused recordings. With the function _pause()_ recordings are paused. The function _reset()_ resets the model to the compile state and starts a new chunk for the recordings (the end of a chunk is also always the end of a period, i.e. the last period of the corresponding chunk). After calling _reset()_ the monitors remain in their current mode (active or paused).
 
 ### An example:
 <pre><code>### first chunk, one period
@@ -30,11 +30,13 @@ mon.start()   # start all monitors
 simulate(100) # 100 ms recorded
 </code></pre>
 
+The _reset()_ function of the the `Monitors` object calls the ANNarchy _reset()_ function and has the same arguments.
 
 ## Get recordings
-The recordings can be obtained from the `Monitors` object using the _get_recordings()_ function. This returns a list of dictionaries (one for each chunk). The dictionaries contain the recorded data defined with the monitor_dictionary at the `Monitors` object initialization. In the results dictionaries the keys have the following structure: "component_name;variable"; the corresponding dictionary values are the recordings of the respective variable.
+The recordings can be obtained from the `Monitors` object using the _get_recordings()_ function. This returns a list of dictionaries (one for each chunk). The dictionaries contain the recorded data defined with the monitor_dictionary at the `Monitors` object initialization. In the recordings dictionaries the keys have the following structure: "component_name;variable"; the corresponding dictionary values are the recordings of the respective variable.
 
 ### An example:
+After the example simulation (+ recording) shown above:
 <pre><code>recordings = mon.get_recordings()
 y1 = recordings[0]['my_pop1;v'] ### variable v of my_pop1 from 1st chunk
 y2 = recordings[1]['my_pop1;v'] ### variable v of my_pop1 from 2nd chunk
@@ -47,28 +49,41 @@ In addition to the recordings themselves, recording times can also be obtained f
 * `.idx_lims(chunk=None, period=None, compartment=None)`: _function_
    * Returns the indizes (of the arrays containing the recordings) of start and end of recording of a specific chunk (by default first chunk), period (by default start of first period of chunk and end of last period of chunk) and compartment (by default first compartment from `Monitors` object)
 * `.all()`: _function_
-   * Returns a list with dictionaries (one for each chunk) which include all recording times of the corresponding chunk (for all model components and periods).
+    * Returns a list with dictionaries (one for each chunk) which include all recording times of the corresponding chunk (for all model components and periods).
+* `.combine_chunks(recordings, recordings_data_str, mode='sequential')`: _function_
+    * Combines the recordings of all chunks. Returns a single time array and a single value array (of the recorded variable) and fails if there are pauses within chunks.
+    * Arguments:
+        * recordings: _list_
+            * The recordings list which is returned by the _get_recordings()_ function of the `Monitors` object.
+        * recordings_data_str: _str_
+            * The recorded variable of interest is specified in the format "component_name;variable" (as in recordings dictionaries).
+        * mode: _str_
+            * Defines how the time array is generated, "sequential" : time is reset between chunks (all chunks start with time 0); "consecutive" : the time increases continuously between chunks (--> start time = end time of previous chunk).
 
-For example, if one wants to get the times for recordings from the second period of the second chunk (the simulation timestep which defines the indizes was 0.1 ms in this simulation):
+For example, if one wants to get the times for recordings from the second period (idx = 1) of the second chunk (idx = 1) of the example simulation shown above:
 <pre><code>recording_times = mon.get_recording_times()
 start_time = recording_times.time_lims(chunk=1, period=1)[0] ### 200 ms
-start_idx  = recording_times.idx_lims(chunk=1, period=1)[0]  ### 1000
+start_idx  = recording_times.idx_lims(chunk=1, period=1)[0]  ### 1000, if dt == 0.1
 end_time   = recording_times.time_lims(chunk=1, period=1)[1] ### 300 ms
 end_idx    = recording_times.idx_lims(chunk=1, period=1)[1]  ### 2000
 </code></pre>
 
 A full example is available in the _examples/_ folder of the source code.
 
+If there were no pause in the second chunk of the example simulation shown above, one could combine recordings of both chunks into a time array and a value array:
+<pre><code>time_arr, value_arr = recording_times.combine_chunks(recordings, 'my_pop1;v', 'consecutive')
+</code></pre>
+
 # Plot recordings
 To get a quick overview of the recordings, CompNeuroPy provides the plot_recordings function.
 
 * **CompNeuroPy.plot_recordings(figname, recordings, time_lim, idx_lim, shape, plan, dpi=300)**:
     * Saves a Figure in which various recordings are plotted in separate subplots.
-    * Parameters:
+    * Arguments:
         * figname: _string_
             * Name for saving the figure (with directory), e.g. results/my_figure.png
         * recordings: _dictionary_
-            * A CompNeuroPy recordings dictionary.
+            * A CompNeuroPy recordings dictionary (a single entry of the recordings list returned by the _get_recordings()_ function of the `Monitors` object).
         * time_lim: _list_
             * Defines the x-axis for all subplots. List contains start and end time in ms.
         * idx_lim: _list_
