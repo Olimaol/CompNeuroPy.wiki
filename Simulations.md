@@ -47,7 +47,7 @@ A more detailed example is available in the _examples/_ folder of the source cod
 * `.kwargs`: _list (len = nr of runs)_ || simulation_kwargs used for each run
 * `.monitor_chunk`: _list (len = nr of runs)_ || the recordings chunk for each simulation run, only available if during initialization of _generate_simulation_ a Monitors obect was provided
 * `.run()`: _function_ || runs the simulation_function, uses initial simulation_kwargs or new ones (given as function argument as dict)
-* `.simulation_info()`: _function_ || returns a simulation-info object which should be used to save all information of the `generate_simulation` object and provides additional analysis functions for specific simulations (see built-in simulation_functions)
+* `.simulation_info()`: _function_ || returns a simulation-info object which should be used to save all information of the `generate_simulation` object and provides additional analysis functions for specific simulations (see [built-in Simulation functions](https://github.com/Olimaol/CompNeuroPy/wiki/Simulation-functions))
 
 ## Simulation_functions
 Just define a classic ANNarchy simulation in a function. Tip: create smaller simulations, which can be combined into larger ones. Within the functions, the ANNarchy functions _get_population()_ and _get_projection()_ can be used to access the populations and projections using the population and projection names provided by the CompNeuroPy model (pass single names or CompNeuroPy model as argument to the simulation function).
