@@ -5,18 +5,37 @@ A CompNeuroPy-simulation can be created using the `generate_simulation` object. 
 * `simulation_function`: _function_ || python function in which the simulation is defined
 * `simulation_kwargs`: _dictionary_ || _optional, default=None_ || a dictionary with the arguments of the simulaiton_function (e.g. names of model compartments or simulation parameters)
 * `name`: _string_ || _optional, default="simulation{+sim_number}"_ || name of the simulation
-* `description`: _string_ || _optional, default="" || a short description of the simulation
-* `requirements`: _list_ || _optional, default=None || list with simulation_requirements objects
-* `kwargs_warning`: _bool_ || _optional, default=True || if the simulation is run with simulation_kwargs different from the initial ones, a warning is printed (only if kwargs_warning==True) that the requirements may not be fulfilled anymore
+* `description`: _string_ || _optional, default=""_ || a short description of the simulation
+* `requirements`: _list_ || _optional, default=None_ || list with simulation_requirements classes
+* `kwargs_warning`: _bool_ || _optional, default=True_ || if the simulation is run with simulation_kwargs different from the initial ones, a warning is printed (only if kwargs_warning==True) that the requirements may not be fulfilled anymore
+* `monitor_object`: _CompNeuroPy Monitors object_ || _optional, default=None_ || One can assign a Monitors object of CompNeuroPy, which is used to record variables during simulations, to later have access to the information about which simulation run belongs to which recording chunk.
 
 ### An example:
-<pre><code>my_simulation = generate_simulation(simulation_function=some_simulation,            ### the most important part, this funciton defines the simulation
+<pre><code>my_simulation = generate_simulation(simulation_function=some_simulation,            ### the most important part, this function defines the simulation
                                     simulation_kwargs={'pop':pop1, 'duration':100}, ### define the two arguments pop and duration of simulation_function
                                     name='my_simulation',                           ### you can give the simulation a name
                                     description='my simple example simulation',     ### you can give the simulation a description
-                                    requirements=[req1, req2],                      ### a list of requirements for the simulation
-                                    kwargs_warning=True)                            ### should a warning be printed if simulation kwargs change in future runs
+                                    requirements=[req],                             ### a list of requirements for the simulation (here only a single requirement)
+                                    kwargs_warning=True,                            ### should a warning be printed if simulation kwargs change in future runs
+                                    monitor_object = mon)                           ### the Monitors object which is used to record variables                   
 </code></pre>
+
+A possible _simulation_function_ could be:
+<pre><code>def some_simulation(pop, duration=1):
+    get_population(pop).a = 5  ### adjust paramter a of pop
+    get_population(pop).b = 5  ### adjust paramter b of pop
+    simulate(duration)         ### simulate the duration in ms
+
+    ### return some info
+    ### will later be accessible for each run
+    return {'paramter a': a, 'paramter b': b, 'a_x_duration': a*duration} 
+</code></pre>
+
+And a corresponding requirement could be:
+<pre><code>req = {'req':req_pop_attr, 'pop':pop1, 'attr':['a', 'b']}
+</code></pre>
+Here, one checks if the population _pop1_ contains the attributes _a_ and _b_. The _req_pop_attr_ is a built-in requirements-class of CompNeuroPy (see below).
+
 A more detailed example is available in the _examples/_ folder of the source code.
 
 ## Attributes and functions provided by the `generate_simulation` object:
@@ -26,7 +45,9 @@ A more detailed example is available in the _examples/_ folder of the source cod
 * `.end`: _list (len = nr of runs)_ || end simulation times in ms for each run
 * `.info`: _list (len = nr of runs)_ || return values of the simulation_function for each run
 * `.kwargs`: _list (len = nr of runs)_ || simulation_kwargs used for each run
+* `.monitor_chunk`: _list (len = nr of runs)_ || the recordings chunk for each simulation run, only available if during initialization of _generate_simulation_ a Monitors obect was provided
 * `.run()`: _function_ || runs the simulation_function, uses initial simulation_kwargs or new ones (given as function argument as dict)
+* `.simulation_info()`: _function_ || returns a simulation-info object which should be used to save all information of the `generate_simulation` object and provides additional analysis functions for specific simulations (see built-in simulation_functions)
 
 ## Simulation_functions
 Just define a classic ANNarchy simulation in a function. Tip: create smaller simulations, which can be combined into larger ones. Within the functions, the ANNarchy functions _get_population()_ and _get_projection()_ can be used to access the populations and projections using the population and projection names provided by the CompNeuroPy model (pass single names or CompNeuroPy model as argument to the simulation function).
