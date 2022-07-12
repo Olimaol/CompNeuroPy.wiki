@@ -1,4 +1,4 @@
-# fit_neuron
+# Introduction
 Source code available at CompNeuroPy/examples/fit_neuron
 This example demonstrates how the parameters of an Izhikevich neuron (ref) can be optimized to most closely replicate data from a Hodgkin-Huxley neuron. It demonstrates how the objects experiment and opt_neuron provided by CompNeuroPy can be used. The example is divided into three Python scripts: 1. generate_H_and_H_data.py, 2. run_opt.py, 3. plot_v_I.py.
 
