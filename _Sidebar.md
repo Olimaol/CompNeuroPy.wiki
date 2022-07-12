@@ -4,19 +4,31 @@
 * [Generate Models][models]
 * [Generate Simulations][sim]
 * [Monitors / Recordings][mon]
+* [Fit single neuron][fit]
 ## Additional Ressources
+* [Built-in Models][builtmodels]
+* [Built-in Simulation Functions][simf]
+* [Built-in Simulation Requirements][simreq]
+* [Built-in Neuron models][nm]
+* [Built-in Synapse models][sm]
 * [Analysis functions][anal]
+* [System Functions][sysf]
 * [Extra Functions][extra]
-* [Simulation Functions][simf]
 ### Examples
-* [Fit single neuron][examples_1]
+* [Fit Izhikevich neuron to H&H neuron data][examples_1]
 
 
 [home]: https://github.com/Olimaol/CompNeuroPy/wiki
 [anal]: https://github.com/Olimaol/CompNeuroPy/wiki/Analysis-functions
-[examples_1]: https://github.com/Olimaol/CompNeuroPy/wiki/Example:-fit_neuron
+[examples_1]: https://github.com/Olimaol/CompNeuroPy/wiki/Example:-fit-Izhikevich-neuron
 [extra]: https://github.com/Olimaol/CompNeuroPy/wiki/Extra-Functions
-[models]: https://github.com/Olimaol/CompNeuroPy/wiki/Models
+[models]: https://github.com/Olimaol/CompNeuroPy/wiki/Create-Models
 [mon]: https://github.com/Olimaol/CompNeuroPy/wiki/Monitors,-Recordings
 [simf]: https://github.com/Olimaol/CompNeuroPy/wiki/Simulation-functions
 [sim]: https://github.com/Olimaol/CompNeuroPy/wiki/Simulations
+[nm]: https://github.com/Olimaol/CompNeuroPy/wiki/Neuron-Models
+[fit]: https://github.com/Olimaol/CompNeuroPy/wiki/Fit-single-neuron
+[simreq]: https://github.com/Olimaol/CompNeuroPy/wiki/Simulation-Requirements
+[sm]: https://github.com/Olimaol/CompNeuroPy/wiki/Synapse-Models
+[sysf]: https://github.com/Olimaol/CompNeuroPy/wiki/System-Functions
+[builtmodels]: https://github.com/Olimaol/CompNeuroPy/wiki/Built-in-Models
