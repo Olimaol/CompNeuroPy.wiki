@@ -9,7 +9,7 @@
 * [Extra Functions][extra]
 * [Simulation Functions][simf]
 ### Examples
-* [Fit single neuron]:[examples_1]
+* [Fit single neuron][examples_1]
 
 
 [home]: https://github.com/Olimaol/CompNeuroPy/wiki
