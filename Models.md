@@ -14,7 +14,7 @@ One can create a CompNeuroPy-model using the `generate_model` object. The `gener
 * `compile_folder_name`: _string_ || _optional, default="annarchy"_ || name of the annarchy compilation folder (if do_compile==True), annarchy compilation folders are created under _current_directory/annarchy_folders/_
 
 ### An example:
-<pre><code>my_model = generate_model(model_creation_function=create_model,  ### the most important part, this funciton creates the model (populations, projections)
+<pre><code>my_model = generate_model(model_creation_function=create_model,  ### the most important part, this function creates the model (populations, projections)
                           model_kwargs={'a':1, 'b':2},           ### define the two arguments a and b of function create_model
                           name='my_model',                       ### you can give the model a name
                           description='my simple example model', ### you can give the model a description
@@ -23,6 +23,14 @@ One can create a CompNeuroPy-model using the `generate_model` object. The `gener
                           compile_folder_name='my_model')        ### name of the saved compilation folder
 </code></pre>
 A more detailed example is available in the _examples/_ folder of the source code.
+
+The following example could be a corresponding model_creation_function:
+<pre><code>def create_model(a, b):
+    pop = Population(geometry=a, neuron=Izhikevich, name='Izh_pop_a') ### first population, size a
+    pop.b = 0                                                         ### some parameter adjustment
+    Population(geometry=b, neuron=Izhikevich, name='Izh_pop_b')       ### second population, size b
+</code></pre>
+Here, two populations are created (both use built-in Izhikevich neuron model of ANNarchy). The function does not require a return value. It is important that all populations and projections have unique names.
 
 ## Attributes and functions provided by the `generate_model` object:
 * `.name`: _string_ || defined name of the model
