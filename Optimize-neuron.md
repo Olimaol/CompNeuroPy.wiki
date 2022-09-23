@@ -29,3 +29,11 @@ CompNeuroPy provides the `opt_neuron` class which can be used to define your opt
 </code></pre>
 
 The full example is available in the _examples/_ folder of the source code.
+
+## Run the optimization
+To run the optimization simply call the _run()_ function of the `opt_neuron` object.
+
+### Arguments of the _run()_ function:
+* `max_evals`: _int_ || number of runs (sample: paramter -> loss) the optimization method performs
+* `results_file_name`: _string_ || _optional, default="best.npy"_ || name of the file which is saved. The file contains the optimized and target results, the obtained parameters, the loss, and the SD of the loss (in case of noisy models with multiple runs per loss calculation)
+* `sbi_plot_file`: _string_ || _optional, default="posterior.svg"_ || If you use "sbi": the name of the figure which will be saved and shows the posterior.
