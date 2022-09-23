@@ -1,0 +1,16 @@
+# The opt_neuron class
+CompNeuroPy provides the `opt_neuron` class which can be used to define your optimization of an ANNarchy neuron model (tuning the parameters). You can either optimize your neuron model to some data or try to reproduce the dynamics of a different neuron model (for example to reduce a more complex model). In both cases, you have to define the experiment which generates the data of interest with your neuron model.
+
+## Arguments of the `opt_neuron` class:
+* `experiment`: _CompNeuroPy Experiment class_ || the experiment class has to contain the 'run' function which defines the simulations and recordings
+* `get_loss_function`: _function_ || function which takes results_ist and results_soll as arguments and calculates the loss
+* `variables_bounds`: _dictionary_ || keys = parameter names, values = either list with len=2 (lower and upper bound) or a single value (constant parameter)
+* `neuron_model`: _ANNarchy Neuron object_ || the neuron model used during optimization
+* `results_soll`: _dictionary_ || _optional, default=None_ || some variable which contains the target data and can be used by the get_loss_function (second argument of get_loss_function). Either provide results_soll or a target_neuron_model, not both!
+* `target_neuron_model`: _ANNarchy Neuron object_ || _optional, default=None_ || the neuron model which produces the target data by running the experiment. Either provide results_soll or a target_neuron_model, not both!
+* `time_step`: _float_ || _optional, default=1_ || the time step for the simulation in ms
+* `compile_folder_name`: _string_ || _optional, default="annarchy_opt_neuron"_ || the name of the annarchy compilation folder
+* `num_rep_loss`: _int_ || _optional, default=1_ || only interesting for noisy simulations/models. Define, how often the model should be run to calculate a single loss value (the defined number of losses is obtained and averaged). Do not confuse this with the number of runs for optimization. This is specified in the run() function and the absolute number of executions of the experiment is "number of runs times num_rep_loss".
+* `method`: _string_ || _optional, default="hyperopt"_ || The tool/package used for optimization. Either "hyperopt" or "sbi".
+* `prior`: _distribution_ || _optional, default=None_ || If you use "sbi": the prior distribution used by sbi. If none is given, uniform distributions between the variable bounds are assumed.
+* `fv_space`: _list_ || _optional, default=None_ || If you use "hyperopt": the search space for hyperopt. If none is given, uniform distributions between the variable bounds are assumed.
