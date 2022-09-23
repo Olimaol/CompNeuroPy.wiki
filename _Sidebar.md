@@ -5,6 +5,7 @@
 * [Generate Simulations][sim]
 * [Monitors / Recordings][mon]
 * [Optimize a neuron model][opt]
+* [Define an Experiment][experiment]
 ## Additional Ressources
 * [Built-in Models][builtmodels]
 * [Built-in Simulation Functions][simf]
