@@ -4,7 +4,7 @@
 * [Generate Models][models]
 * [Generate Simulations][sim]
 * [Monitors / Recordings][mon]
-* [Fit single neuron][fit]
+* [Optimize a neuron model][opt]
 ## Additional Ressources
 * [Built-in Models][builtmodels]
 * [Built-in Simulation Functions][simf]
@@ -27,7 +27,7 @@
 [simf]: https://github.com/Olimaol/CompNeuroPy/wiki/Simulation-functions
 [sim]: https://github.com/Olimaol/CompNeuroPy/wiki/Simulations
 [nm]: https://github.com/Olimaol/CompNeuroPy/wiki/Neuron-Models
-[fit]: https://github.com/Olimaol/CompNeuroPy/wiki/Fit-single-neuron
+[opt]: https://github.com/Olimaol/CompNeuroPy/wiki/Optimize-neuron
 [simreq]: https://github.com/Olimaol/CompNeuroPy/wiki/Simulation-Requirements
 [sm]: https://github.com/Olimaol/CompNeuroPy/wiki/Synapse-Models
 [sysf]: https://github.com/Olimaol/CompNeuroPy/wiki/System-Functions
