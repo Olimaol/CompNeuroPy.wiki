@@ -19,50 +19,44 @@ The Experiment class is intended to be used as a parent class as in the followin
         self.results() --> returns a results object (with recordings and optional data from self.data)
     """
 
-    def run(self, population_name):
+    ### we have to define some funciton in which the simulations and recordings are done
+    def run(self):
         """
-        the function which defines the experiment
+        do the simulations and recordings
 
-        here recordings have to be defined and simulations have to be run
-
-        to use the experiment for the opt_neuron class, the arguments have to be:
-            self - the experiment object
-            population_name - the name of the population which contains a single neuron. this will be automatically provided by opt_neuron
+        in this example also the model and the simulations are defined here, also all related imports
+        are done here... this is ot neccessary in this example but the original intention of the
+        Experiment class was to have everything in one class
         """
-        from CompNeuroPy import Monitors, generate_simulation, current_step
-        from ANNarchy import dt
+
+        ### create and compile a model
+        my_model = ...
+
+        ### define some simulations
+        my_sim = ...
 
         ### define recordings
-        self.mon = Monitors({"pop;" + population_name: ["r"]})
+        ### store them in self.mon
+        self.mon = Monitors(...)
 
-        ### define simulation
-        ### you don't have to use the CompNeuroPy generate_simulation object
-        sim_step = generate_simulation(
-            simulation_function=current_step,
-            simulation_kwargs={
-                "pop": population_name,
-                "t1": 500,
-                "t2": 500,
-                "a1": 0,
-                "a2": 5,
-            },
-            kwargs_warning=False,
-            name="test",
-        )
-
-        ### run simulation/recordings
+        ### run simulations/recordings
         self.mon.start()
-        sim_step.run()
-        self.reset()  # if you want to reset the model, use the object's self.reset() function, monitors are automatically resetted too
-        sim_step.run({"a2": 10})
+        my_sim.run()
+        ### if you want to reset the model, you can use the objects reset()
+        ### it's the same as the ANNarchy reset (only necessary for the use with opt_neuron)
+        self.reset()
         ### SIMULATION END
 
-        ### optional: store anything you want in the data dict, for example infomration about the simulations
-        self.data["sim"] = sim_step.simulation_info()
-        self.data["population_name"] = population_name
+        ### optional: store anything you want in the data dict, for example infomration about
+        ### the simulations
+        self.data["sim"] = my_sim.simulation_info()
+        self.data["population_name"] = my_model.populations[0]
         self.data["time_step"] = dt()
         self.data["recording_times"] = self.mon.get_recording_times()
 
-        ### return results, use the object's self.results() function which automatically returns an object with "recordings", "monDict", and "data"
+        ### return results, use the object's self.results() function which automatically
+        ### returns an object with "recordings", "monDict", and "data"
         return self.results()
 </code></pre>
+
+A useful thing is that you can collect everything that belongs to an experiment (model, simulations, recordings) in one object. The function self.results() allows getting a results object containing the _recordings_, the _monDict_ (from Monitors definition), and a _data_ dictionary. A complete example is available in the _examples/_ folder of the source code.
