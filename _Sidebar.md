@@ -29,6 +29,7 @@
 [sim]: https://github.com/Olimaol/CompNeuroPy/wiki/Simulations
 [nm]: https://github.com/Olimaol/CompNeuroPy/wiki/Neuron-Models
 [opt]: https://github.com/Olimaol/CompNeuroPy/wiki/Optimize-neuron
+[experiment]: https://github.com/Olimaol/CompNeuroPy/wiki/Experiment
 [simreq]: https://github.com/Olimaol/CompNeuroPy/wiki/Simulation-Requirements
 [sm]: https://github.com/Olimaol/CompNeuroPy/wiki/Synapse-Models
 [sysf]: https://github.com/Olimaol/CompNeuroPy/wiki/System-Functions
