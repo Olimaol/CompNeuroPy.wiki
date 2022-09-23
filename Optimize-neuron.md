@@ -14,3 +14,18 @@ CompNeuroPy provides the `opt_neuron` class which can be used to define your opt
 * `method`: _string_ || _optional, default="hyperopt"_ || The tool/package used for optimization. Either "hyperopt" or "sbi".
 * `prior`: _distribution_ || _optional, default=None_ || If you use "sbi": the prior distribution used by sbi. If none is given, uniform distributions between the variable bounds are assumed.
 * `fv_space`: _list_ || _optional, default=None_ || If you use "hyperopt": the search space for hyperopt. If none is given, uniform distributions between the variable bounds are assumed.
+
+### An example:
+<pre><code>opt = opt_neuron(
+    experiment=my_exp,
+    get_loss_function=get_loss,
+    variables_bounds=variables_bounds,
+    results_soll=get_results_target()[0],
+    time_step=get_results_target()[1],
+    compile_folder_name="annarchy_opt_neuron_example",
+    neuron_model=my_neuron,
+    method="hyperopt",
+)
+</code></pre>
+
+The full example is available in the _examples/_ folder of the source code.
