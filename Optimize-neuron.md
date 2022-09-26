@@ -88,3 +88,6 @@ If you use a `Monitors` object for the recordings store it in _self.mon_. Store 
         ### returns an object with "recordings", "monDict", and "data"
         return self.results()
 </code></pre>
+
+## The get_loss_function
+The _get_loss_function_ must have two arguments. When this function is called during optimization, the first argument is always the _results_ object returned by the _experiment_, i.e. the results of the neuron you want to optimize. The second argument depends on whether you have specified _results_soll_, i.e. data to be reproduced by the _neuron_model_, or whether you have specified a _target_neuron_model_ whose results are to be reproduced by the _neuron_model_. Thus, the second argument is either _results_soll_ provided to the `opt_neuron' class or another _results_ object (returned by the _experiment_), generated with the _target_neuron_model_.
