@@ -40,7 +40,9 @@ To run the optimization simply call the _run()_ function of the `opt_neuron` obj
 
 ## Define the experiment
 You have to define a class (parent class = CompNeuroPy class `Experiment`) containing a _run()_ function. In the _run()_ function simulations and recordings are performed. The _run()_ function has to contain a single argument, a population name (string) of the model used during optimization. The `opt_neuron` class automatically generates a model consisting of a single neuron (based on the _neuron_model_ provided). With the population name string, you can access this population in the _run()_ function.
+
 At the end you have to return the function _self.results()_ (provided by the parent class `Experiment`). This function returns an object containing _recordings_, the _monDict_ of the used monitors, and additional _data_.
+
 Don't use any global variables or modules in the _run()_ function. Import everything you need within the function. If you use a `Monitors` object for the recordings store it in _self.mon_. Store additional/optional data (which you want to access after optimization) in _self.data_. If you want to reset the model and/or monitors use the _self.reset()_ function provided by the parent class `Experiment`. You can also define further class functions which are used by the _run()_ function.
 
 ### An example:
