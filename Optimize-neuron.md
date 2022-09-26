@@ -39,4 +39,55 @@ To run the optimization simply call the _run()_ function of the `opt_neuron` obj
 * `sbi_plot_file`: _string_ || _optional, default="posterior.svg"_ || If you use `sbi`: the name of the figure which shows the posterior (saved in ./).
 
 ## Define the experiment
-You have to define a class (parent class = CompNeuroPy class Experiment)
+You have to define a class (parent class = CompNeuroPy class `Experiment`) containing a _run()_ function. In the _run()_ function simulations and recordings are performed. The _run()_ function has to contain a single argument, a population name (string) of the model used during optimization. The `opt_neuron` class automatically generates a model consisting of a single neuron (based on the _neuron_model_ provided). With the population name string, you can access this population in the _run()_ function. At the end you have to return the function _results()_ (provided by the parent class `Experiment`). This function returns an object containing _recordings_, the _monDict_ of the used monitors, and additional _data_. Don't use any global variables or modules in the _run()_ function. Import everything you need within the function. If you use a `Monitors` object for the recordings store it in _self.mon_. Store additional/optional data (which you want to access after optimization) in _self.data_.
+
+### An example:
+<pre><code>class my_exp(Experiment):
+    """
+    parent class Experiment provides the variables:
+        self.mon = self.cnp.Monitors() --> a CompNeuroPy Monitors object to do recordings
+        self.data = {}                 --> a dictionary with any optional data
+    and the functions:
+        self.reset()   --> resets the model and monitors
+        self.results() --> returns a results object (with recordings and optional data from self.data)
+    """
+
+    ### we have to define some funciton in which the simulations and recordings are done
+    def run(self):
+        """
+        do the simulations and recordings
+
+        in this example also the model and the simulations are defined here, also all related imports
+        are done here... this is ot neccessary in this example but the original intention of the
+        Experiment class was to have everything in one class
+        """
+
+        ### create and compile a model
+        my_model = ...
+
+        ### define some simulations
+        my_sim = ...
+
+        ### define recordings
+        ### store them in self.mon
+        self.mon = Monitors(...)
+
+        ### run simulations/recordings
+        self.mon.start()
+        my_sim.run()
+        ### if you want to reset the model, you can use the objects reset()
+        ### it's the same as the ANNarchy reset (only necessary for the use with opt_neuron)
+        self.reset()
+        ### SIMULATION END
+
+        ### optional: store anything you want in the data dict, for example infomration about
+        ### the simulations
+        self.data["sim"] = my_sim.simulation_info()
+        self.data["population_name"] = my_model.populations[0]
+        self.data["time_step"] = dt()
+        self.data["recording_times"] = self.mon.get_recording_times()
+
+        ### return results, use the object's self.results() function which automatically
+        ### returns an object with "recordings", "monDict", and "data"
+        return self.results()
+</code></pre>
