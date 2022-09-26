@@ -28,7 +28,7 @@ CompNeuroPy provides the `opt_neuron` class which can be used to define your opt
 )
 </code></pre>
 
-The full example is available in the _examples/_ folder of the source code.
+Complete examples are available in the _examples/opt_neuron/_ folder of the source code.
 
 ## Run the optimization
 To run the optimization simply call the _run()_ function of the `opt_neuron` object.
