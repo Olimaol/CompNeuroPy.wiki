@@ -15,8 +15,6 @@
 * [Analysis functions][anal]
 * [System Functions][sysf]
 * [Extra Functions][extra]
-### Examples
-* [Fit Izhikevich neuron to H&H neuron data][examples_1]
 
 
 [home]: https://github.com/Olimaol/CompNeuroPy/wiki
