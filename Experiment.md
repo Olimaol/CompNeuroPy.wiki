@@ -24,8 +24,8 @@ The Experiment class is intended to be used as a parent class as in the followin
         """
         do the simulations and recordings
 
-        in this example also the model and the simulations are defined here, also all related imports
-        are done here... this is ot neccessary in this example but the original intention of the
+        in this example also the model and the simulations are defined here... this is not
+        neccessary in this example but the original intention of the
         Experiment class was to have everything in one class
         """
 
