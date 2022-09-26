@@ -43,7 +43,7 @@ You have to define a class (parent class = CompNeuroPy class `Experiment`) conta
 
 At the end you have to return the function _self.results()_ (provided by the parent class `Experiment`). This function returns an object containing _recordings_, the _monDict_ of the used monitors, and additional _data_.
 
-Don't use any global variables or modules in the _run()_ function. Import everything you need within the function. If you use a `Monitors` object for the recordings store it in _self.mon_. Store additional/optional data (which you want to access after optimization) in _self.data_. If you want to reset the model and/or monitors use the _self.reset()_ function provided by the parent class `Experiment`. You can also define further class functions which are used by the _run()_ function.
+If you use a `Monitors` object for the recordings store it in _self.mon_. Store additional/optional data (which you want to access after optimization) in _self.data_. If you want to reset the model and/or monitors use the _self.reset()_ function provided by the parent class `Experiment`. You can also define further class functions which are used by the _run()_ function.
 
 ### An example:
 <pre><code>class my_exp(Experiment):
@@ -61,9 +61,6 @@ Don't use any global variables or modules in the _run()_ function. Import everyt
         """
         do the simulations and recordings
         """
-        ### import everything you need in the run function
-        from CompNeuroPy import generate_simulation, Monitors...
-        ...
 
         ### define some simulations
         my_sim = generate_simulation(...
