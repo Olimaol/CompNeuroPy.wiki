@@ -35,5 +35,8 @@ To run the optimization simply call the _run()_ function of the `opt_neuron` obj
 
 ### Arguments of the _run()_ function:
 * `max_evals`: _int_ || number of runs (each run = sample loss(parameters)) the optimization method performs
-* `results_file_name`: _string_ || _optional, default="best.npy"_ || name of the file which contains the optimization results (saved in ./). The file contains the optimized and target results, the obtained parameters, the loss, and the SD of the loss (in case of noisy models with multiple executions of experiment per run/loss calculation)
+* `results_file_name`: _string_ || _optional, default="best.npy"_ || name of the file which contains the optimization results (saved in ./dataRaw/paramter_fit/). The file contains the optimized and target results, the obtained parameters, the loss, and the SD of the loss (in case of noisy models with multiple executions of experiment per run/loss calculation)
 * `sbi_plot_file`: _string_ || _optional, default="posterior.svg"_ || If you use `sbi`: the name of the figure which shows the posterior (saved in ./).
+
+## Define the experiment
+You have to define a class (parent class = CompNeuroPy class Experiment)
