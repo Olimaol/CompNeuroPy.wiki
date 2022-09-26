@@ -19,13 +19,13 @@ The Experiment class is intended to be used as a parent class as in the followin
         self.results() --> returns a results object (with recordings and optional data from self.data)
     """
 
-    ### we have to define some funciton in which the simulations and recordings are done
+    ### we have to define some function in which the simulations and recordings are done
     def run(self):
         """
         do the simulations and recordings
 
         in this example also the model and the simulations are defined here... this is not
-        neccessary in this example but the original intention of the
+        necessary in this example but the original intention of the
         Experiment class was to have everything in one class
         """
 
@@ -47,7 +47,7 @@ The Experiment class is intended to be used as a parent class as in the followin
         self.reset()
         ### SIMULATION END
 
-        ### optional: store anything you want in the data dict, for example infomration about
+        ### optional: store anything you want in the data dict, for example, information about
         ### the simulations
         self.data["sim"] = my_sim.simulation_info()
         self.data["population_name"] = my_model.populations[0]
