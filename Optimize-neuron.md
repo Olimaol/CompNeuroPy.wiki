@@ -39,7 +39,9 @@ To run the optimization simply call the _run()_ function of the `opt_neuron` obj
 * `sbi_plot_file`: _string_ || _optional, default="posterior.svg"_ || If you use `sbi`: the name of the figure which shows the posterior (saved in ./).
 
 ## Define the experiment
-You have to define a class (parent class = CompNeuroPy class `Experiment`) containing a _run()_ function. In the _run()_ function simulations and recordings are performed. The _run()_ function has to contain a single argument, a population name (string) of the model used during optimization. The `opt_neuron` class automatically generates a model consisting of a single neuron (based on the _neuron_model_ provided). With the population name string, you can access this population in the _run()_ function. At the end you have to return the function _results()_ (provided by the parent class `Experiment`). This function returns an object containing _recordings_, the _monDict_ of the used monitors, and additional _data_. Don't use any global variables or modules in the _run()_ function. Import everything you need within the function. If you use a `Monitors` object for the recordings store it in _self.mon_. Store additional/optional data (which you want to access after optimization) in _self.data_.
+You have to define a class (parent class = CompNeuroPy class `Experiment`) containing a _run()_ function. In the _run()_ function simulations and recordings are performed. The _run()_ function has to contain a single argument, a population name (string) of the model used during optimization. The `opt_neuron` class automatically generates a model consisting of a single neuron (based on the _neuron_model_ provided). With the population name string, you can access this population in the _run()_ function.
+At the end you have to return the function _self.results()_ (provided by the parent class `Experiment`). This function returns an object containing _recordings_, the _monDict_ of the used monitors, and additional _data_.
+Don't use any global variables or modules in the _run()_ function. Import everything you need within the function. If you use a `Monitors` object for the recordings store it in _self.mon_. Store additional/optional data (which you want to access after optimization) in _self.data_. If you want to reset the model and/or monitors use the _self.reset()_ function provided by the parent class `Experiment`. You can also define further class functions which are used by the _run()_ function.
 
 ### An example:
 <pre><code>class my_exp(Experiment):
@@ -52,21 +54,17 @@ You have to define a class (parent class = CompNeuroPy class `Experiment`) conta
         self.results() --> returns a results object (with recordings and optional data from self.data)
     """
 
-    ### we have to define some funciton in which the simulations and recordings are done
-    def run(self):
+    ### we have to define some function in which the simulations and recordings are done
+    def run(self, population_name):
         """
         do the simulations and recordings
-
-        in this example also the model and the simulations are defined here, also all related imports
-        are done here... this is ot neccessary in this example but the original intention of the
-        Experiment class was to have everything in one class
         """
-
-        ### create and compile a model
-        my_model = ...
+        ### import everything you need in the run function
+        from CompNeuroPy import generate_simulation, Monitors...
+        ...
 
         ### define some simulations
-        my_sim = ...
+        my_sim = generate_simulation(...
 
         ### define recordings
         ### store them in self.mon
@@ -75,15 +73,15 @@ You have to define a class (parent class = CompNeuroPy class `Experiment`) conta
         ### run simulations/recordings
         self.mon.start()
         my_sim.run()
-        ### if you want to reset the model, you can use the objects reset()
-        ### it's the same as the ANNarchy reset (only necessary for the use with opt_neuron)
+        ### if you want to reset the model, you have to use the objects reset()
+        ### it's the same as the ANNarchy reset (same arguments) and will also reset the monitors
         self.reset()
         ### SIMULATION END
 
-        ### optional: store anything you want in the data dict, for example infomration about
+        ### optional: store anything you want in the data dict, for example, information about
         ### the simulations
         self.data["sim"] = my_sim.simulation_info()
-        self.data["population_name"] = my_model.populations[0]
+        self.data["population_name"] = population_name
         self.data["time_step"] = dt()
         self.data["recording_times"] = self.mon.get_recording_times()
 
