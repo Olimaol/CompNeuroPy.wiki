@@ -77,17 +77,19 @@ If there were no pause in the second chunk of the example simulation shown above
 # Plot recordings
 To get a quick overview of the recordings, CompNeuroPy provides the plot_recordings function.
 
-* **CompNeuroPy.plot_recordings(figname, recordings, time_lim, idx_lim, shape, plan, dpi=300)**:
+* **CompNeuroPy.plot_recordings(figname, recordings, recording_times, chunk, time_lim, shape, plan, dpi=300)**:
     * Saves a Figure in which various recordings are plotted in separate subplots.
     * Arguments:
         * figname: _string_
-            * Name for saving the figure (with directory), e.g. results/my_figure.png
-        * recordings: _dictionary_
-            * A CompNeuroPy recordings dictionary (a single entry of the recordings list returned by the _get_recordings()_ function of the `Monitors` object).
+            * path + name of figure (e.g. "figures/my_figure.png")
+        * recordings: _list_
+            * a recordings list from CompNeuroPy obtained with the function _get_recordings()_ from a `Monitors` object.
+        * recording_times: _object_
+            * recording_times object from CompNeuroPy obtained with the function _get_recording_times()_ from a `Monitors` object.
+        * chunk: _int_
+            * which chunk of recordings should be used (the index of chunk)
         * time_lim: _list_
-            * Defines the x-axis for all subplots. List contains start and end time in ms.
-        * idx_lim: _list_
-            * List contains the start and end index of the recording arrays which represent the start and end times in ms.
+            * Defines the x-axis for all subplots. The list contains two numbers: start and end time in ms. The times have to be within the chunk.
         * shape: _list_ or _tuple_
             * Defines the subplot arrangement e.g. (3,2) = 3 rows, 2 columns
         * plan: _list_ of _strings_
@@ -96,11 +98,12 @@ To get a quick overview of the recordings, CompNeuroPy provides the plot_recordi
                 * if variable_to_plot == spike:
                     * "raster": plots a raster plot
                         * "raster;style": style can be a color to set the color of the raster plot dots, e.g.: "raster;blue", complete string: "1,my_pop1;spike;raster;blue"
-                    * "mean": plots average firing rate of population
-                    * "hybrid": plots average firing rate of population with raster plot in background
-                    * "single": for populations wiht only one neuron, each spike = vertical line
-                        * "single;style": style can be a color to set the color of the vertical lines, e.g.: "single;blue", complete string: "1,my_pop1;spike;single;blue"
+                    * "mean": plots the average firing rate of the population
+                    * "hybrid": plots the average firing rate of the population with a raster plot in the background
                 * else:
-                    * "line": print the recorded variable as line plot, each neuron = own line
+                    * "line": print the recorded variable as a line plot, each neuron or synapse = own line
+                    * "mean": each line represents the average over all neurons (--> only one line, for population data) or over all presynaptic neurons for each postsynaptic neuron (--> number o lines = number of postsynaptic neurons, for projections)
+                    * "matrix": like the line plot, but each line is replaced by a color-coded row (one row for each neuron or synapse)
+                    * "matrix_mean": like the mean plot, but each line is replaced by a color-coded row
         * dpi: _int_, optional, default=300
             * The dpi of the saved figure
