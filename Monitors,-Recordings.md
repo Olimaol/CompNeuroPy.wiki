@@ -70,7 +70,7 @@ end_idx    = recording_times.idx_lims(chunk=1, period=1)[1]  ### 2000
 
 A full example is available in the _examples/_ folder of the source code.
 
-If there were no pause in the second chunk of the example simulation shown above, one could combine recordings of both chunks into a time array and a value array:
+One could combine recordings of both chunks of the example simulation shown above into a single time array and a single value array:
 <pre><code>time_arr, value_arr = recording_times.combine_chunks(recordings, 'my_pop1;v', 'consecutive')
 </code></pre>
 
