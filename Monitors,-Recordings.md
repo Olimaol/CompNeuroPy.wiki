@@ -88,8 +88,6 @@ To get a quick overview of the recordings, CompNeuroPy provides the plot_recordi
             * recording_times object from CompNeuroPy obtained with the function _get_recording_times()_ from a `Monitors` object.
         * chunk: _int_
             * which chunk of recordings should be used (the index of chunk)
-        * time_lim: _list_
-            * Defines the x-axis for all subplots. The list contains two numbers: start and end time in ms. The times have to be within the chunk.
         * shape: _list_ or _tuple_
             * Defines the subplot arrangement e.g. (3,2) = 3 rows, 2 columns
         * plan: _list_ of _strings_
@@ -105,5 +103,7 @@ To get a quick overview of the recordings, CompNeuroPy provides the plot_recordi
                     * "mean": each line represents the average over all neurons (--> only one line, for population data) or over all presynaptic neurons for each postsynaptic neuron (--> number o lines = number of postsynaptic neurons, for projections)
                     * "matrix": like the line plot, but each line is replaced by a color-coded row (one row for each neuron or synapse)
                     * "matrix_mean": like the mean plot, but each line is replaced by a color-coded row
+        * time_lim: _list_, optional, default=[]
+            * Defines the x-axis for all subplots. The list contains two numbers: start and end time in ms. The times have to be within the chunk. By default the time limits of the complete chunk.
         * dpi: _int_, optional, default=300
             * The dpi of the saved figure
