@@ -30,7 +30,7 @@ mon.start()   # start all monitors
 simulate(100) # 100 ms recorded
 </code></pre>
 
-The _reset()_ function of the `Monitors` object calls the ANNarchy _reset()_ function and has the same arguments.
+The _reset()_ function of the `Monitors` object calls the ANNarchy _reset()_ function and has the same arguments. If the argument _model_ is set to False, the ANNarchy _reset()_ function is not called. This should only be done when calling the ANNarchy _reset()_ function separately. Never reset only the CompNeurpoPy `Monitors` object without the ANNarchy model, this will cause problems.
 
 ## Get recordings
 The recordings can be obtained from the `Monitors` object using the _get_recordings()_ function. This returns a list of dictionaries (one for each chunk). The dictionaries contain the recorded data defined with the monitor_dictionary at the `Monitors` object initialization. In the recordings dictionaries the keys have the following structure: "component_name;variable"; the corresponding dictionary values are the recordings of the respective variable. The dictionaries always contain the time step of the simulation (key = _"dt"_) and the periods (time between recorded values) for each component (key = _"component_name;period"_).
