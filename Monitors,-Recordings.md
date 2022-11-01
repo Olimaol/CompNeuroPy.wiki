@@ -3,7 +3,8 @@ CompNeuroPy provides a `Monitors` object that can be used to easily create and c
 
 Here the variables _v_ and _spike_ should be recorded of the population with the name _"my_pop1"_ and the variable _v_ should be recorded from the population with the name _"my_pop2"_:
 
-<pre><code>monitor_dictionary = {'pop;my_pop1':['v', 'spike'], 'pop;my_pop2':['v']}
+<pre><code>from CompNeuroPy import Monitors
+monitor_dictionary = {'pop;my_pop1':['v', 'spike'], 'pop;my_pop2':['v']}
 mon = Monitors(monitor_dictionary)
 </code></pre>
 
