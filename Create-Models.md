@@ -14,7 +14,8 @@ One can create a CompNeuroPy-model using the `generate_model` object. The `gener
 * `compile_folder_name`: _string_ || _optional, default="annarchy"_ || name of the annarchy compilation folder (if do_compile==True), annarchy compilation folders are created under _current_directory/annarchy_folders/_
 
 ### An example:
-<pre><code>my_model = generate_model(model_creation_function=create_model,  ### the most important part, this function creates the model (populations, projections)
+<pre><code>from CompNeuroPy import generate_model
+my_model = generate_model(model_creation_function=create_model,  ### the most important part, this function creates the model (populations, projections)
                           model_kwargs={'a':1, 'b':2},           ### define the two arguments a and b of function create_model
                           name='my_model',                       ### you can give the model a name
                           description='my simple example model', ### you can give the model a description
