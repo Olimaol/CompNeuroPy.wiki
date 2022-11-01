@@ -33,7 +33,8 @@ A possible _simulation_function_ could be:
 </code></pre>
 
 And a corresponding requirement could be:
-<pre><code>req = {'req':req_pop_attr, 'pop':pop1, 'attr':['a', 'b']}
+<pre><code>from CompNeuroPy import req_pop_attr
+req = {'req':req_pop_attr, 'pop':pop1, 'attr':['a', 'b']}
 </code></pre>
 Here, one checks if the population _pop1_ contains the attributes _a_ and _b_. The _req_pop_attr_ is a built-in requirements-class of CompNeuroPy (see below).
 
