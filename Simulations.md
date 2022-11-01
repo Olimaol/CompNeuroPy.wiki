@@ -11,7 +11,8 @@ A CompNeuroPy-simulation can be created using the `generate_simulation` object. 
 * `monitor_object`: _CompNeuroPy Monitors object_ || _optional, default=None_ || One can assign a Monitors object of CompNeuroPy, which is used to record variables during simulations, to later have access to the information about which simulation run belongs to which recording chunk.
 
 ### An example:
-<pre><code>my_simulation = generate_simulation(simulation_function=some_simulation,            ### the most important part, this function defines the simulation
+<pre><code>from CompNeuroPy import generate_simulation
+my_simulation = generate_simulation(simulation_function=some_simulation,            ### the most important part, this function defines the simulation
                                     simulation_kwargs={'pop':pop1, 'duration':100}, ### define the two arguments pop and duration of simulation_function
                                     name='my_simulation',                           ### you can give the simulation a name
                                     description='my simple example simulation',     ### you can give the simulation a description
