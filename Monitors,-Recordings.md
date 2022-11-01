@@ -51,7 +51,7 @@ In addition to the recordings themselves, recording times can also be obtained f
 * `.all()`: _function_
     * Returns a list with dictionaries (one for each chunk) which include all recording times of the corresponding chunk (for all model components and periods).
 * `.combine_chunks(recordings, recordings_data_str, mode='sequential')`: _function_
-    * Combines the recordings of all chunks. Returns a single time array and a single value array (of the recorded variable) and fails if there are pauses within chunks.
+    * Combines the recordings of all chunks. Returns a single time array and a single value array (of the recorded variable). Recording pauses are filled with nan values.
     * Arguments:
         * recordings: _list_
             * The recordings list which is returned by the _get_recordings()_ function of the `Monitors` object.
