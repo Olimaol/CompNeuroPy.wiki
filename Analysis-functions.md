@@ -79,7 +79,7 @@ To get a quick overview of the recordings, CompNeuroPy provides the plot_recordi
         * dtype : _data-type_, optional
             * Type to use in computing the mean.  For integer inputs, the default is float64; for floating point inputs, it is the same as the input dtype.
 
-# Numpy nan_mean without warnings
+# Numpy nan_std without warnings
 * **CompNeuroPy.get_nanstd(a, axis=None, dtype=None)**:
     * np.nanstd without printing warnings
     * Arguments:
@@ -126,11 +126,15 @@ To get a quick overview of the recordings, CompNeuroPy provides the plot_recordi
 
 
 # Fill gaps in time/data arrays
-def time_data_add_nan(time_arr, data_arr):
-    """
-    if there are gaps in time_arr --> fill them with respecitve time values
-    fill the corresponding data_arr values with nan
-    time_arr = 1D array
-    data_arr = nD array
-    both have same first dimension size!
-    """
+* **CompNeuroPy.time_data_add_nan(time_arr, data_arr, axis=0)**:
+    * if there are gaps in time_arr --> fill them with respective time values
+    * fill the corresponding data_arr values with nan
+    * it is tried to fill the time array with continuously increasing times based on the smallest time difference found
+    * there can still be discontinuities after filling the arrays (because existing time values are not changed)
+    * Arguments:
+        * time_arr: _1D array_
+            * times of data_arr in ms
+        * data_arr: _nD array_
+            * the size of the specified dimension of data array must have the same length as time_arr
+        * axis: _int_
+            * which dimension of the data_arr belongs to the time_arr
