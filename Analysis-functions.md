@@ -14,11 +14,11 @@ To get a quick overview of the recordings, CompNeuroPy provides the plot_recordi
         * shape: _list_ or _tuple_
             * Defines the subplot arrangement e.g. (3,2) = 3 rows, 2 columns
         * plan: _list_ of _strings_
-            * Defines which recordings are plotted in which subplot and how. Entries of the list have the structure: "subplot_nr;model_component_name;variable_to_plot;format", e.g. "1,my_pop1;v;line".
+            * Defines which recordings are plotted in which subplot and how. Entries of the list have the structure: "subplot_nr;model_component_name;variable_to_plot;format", e.g. "1;my_pop1;v;line".
             * possible _formats_:
                 * if variable_to_plot == spike:
                     * "raster": plots a raster plot
-                        * "raster;style": style can be a color to set the color of the raster plot dots, e.g.: "raster;blue", complete string: "1,my_pop1;spike;raster;blue"
+                        * "raster;style": style can be a color to set the color of the raster plot dots, e.g.: "raster;blue", complete string: "1;my_pop1;spike;raster;blue"
                     * "mean": plots the average firing rate of the population
                     * "hybrid": plots the average firing rate of the population with a raster plot in the background
                 * else:
