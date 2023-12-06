@@ -6,6 +6,7 @@
 * [Monitors / Recordings][mon]
 * [Optimize a neuron model][opt]
 * [Define an Experiment][experiment]
+* [DBS Stimulator][dbs]
 ## Additional Ressources
 * [Built-in Models][builtmodels]
 * [Built-in Simulation Functions][simf]
@@ -28,6 +29,7 @@
 [nm]: https://github.com/Olimaol/CompNeuroPy/wiki/Neuron-Models
 [opt]: https://github.com/Olimaol/CompNeuroPy/wiki/Optimize-neuron
 [experiment]: https://github.com/Olimaol/CompNeuroPy/wiki/Experiment
+[dbs]: https://github.com/Olimaol/CompNeuroPy/wiki/DBS-Stimulator
 [simreq]: https://github.com/Olimaol/CompNeuroPy/wiki/Simulation-Requirements
 [sm]: https://github.com/Olimaol/CompNeuroPy/wiki/Synapse-Models
 [sysf]: https://github.com/Olimaol/CompNeuroPy/wiki/System-Functions

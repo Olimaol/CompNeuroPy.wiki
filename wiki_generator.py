@@ -16,6 +16,7 @@ from CompNeuroPy.analysis_functions import (
     get_minimum,
     get_maximum,
 )
+from CompNeuroPy import DBSstimulator
 
 
 def excape_special_characters_in_md(md_str):
@@ -59,6 +60,28 @@ def excape_special_characters_in_md(md_str):
     return escaped_md_str
 
 
+def remove_underscore(str):
+    """
+    Remove leading and trailing underscores from a string.
+
+    Parameters:
+        str: str
+            The string from which underscores are to be removed.
+
+    Returns:
+        str_without_underscore: str
+            The string without underscores.
+    """
+    str_without_underscore = str
+    # remove all leading underscores
+    while str_without_underscore.startswith("_"):
+        str_without_underscore = str_without_underscore[1:]
+    # remove all trailing underscores
+    while str_without_underscore.endswith("_"):
+        str_without_underscore = str_without_underscore[:-1]
+    return str_without_underscore
+
+
 def func_doc_to_md(func):
     """
     Generate Markdown documentation for a Python function.
@@ -87,7 +110,7 @@ def func_doc_to_md(func):
 
     # Generate Markdown documentation
     # Add function name as header
-    md_lines = [f"## {function_name}\n"]
+    md_lines = [f"## {remove_underscore(function_name)}\n"]
 
     # Add description from docstring
     # The description is all of docstring up to the occurrence of the string "Parameters:" or "Args:" or "Returns:" (whichever comes first)
@@ -139,6 +162,8 @@ def func_doc_to_md(func):
                 break
         parameters_line_idx = line_idx
         for param_name, param in parameters.items():
+            if param_name == "self":
+                continue
             # Add parameter name
             param_name_line = f"- **{param_name}**:"
             # search for line for param in docstring
@@ -311,7 +336,7 @@ def func_list_to_md_file(md_file_name, func_list, title="", description=""):
         # get the function name
         function_name = func.__name__
         # add a link to the function documentation
-        md_header += f"- [{function_name}](#{function_name})\n"
+        md_header += f"- [{remove_underscore(function_name)}](#{remove_underscore(function_name)})\n"
     # add line break
     md_header += "\n"
 
@@ -324,6 +349,7 @@ def func_list_to_md_file(md_file_name, func_list, title="", description=""):
 
 
 if __name__ == "__main__":
+    # generate markdown documentation for the functions in analysis_functions.py
     func_list_to_md_file(
         md_file_name="Analysis-functions.md",
         func_list=[
@@ -348,5 +374,21 @@ if __name__ == "__main__":
         All functions can be imported from CompNeuroPy
         E.g.:
         from CompNeuroPy import my_raster_plot
+        """,
+    )
+
+    # generate markdown documentation for DBSstimulator
+    func_list_to_md_file(
+        md_file_name="DBS-Stimulator.md",
+        func_list=[
+            DBSstimulator.__init__,
+            DBSstimulator.on,
+            DBSstimulator.off,
+        ],
+        title="DBS Stimulator",
+        description="""This file contains the documentation for the functions of the DBSstimulator class
+        DBSstimulator can be imported from CompNeuroPy
+        E.g.:
+        from CompNeuroPy import DBSstimulator
         """,
     )
