@@ -18,6 +18,47 @@ from CompNeuroPy.analysis_functions import (
 )
 
 
+def excape_special_characters_in_md(md_str):
+    """
+    Escape special characters in a Markdown string so that they are not interpreted as Markdown.
+
+    Parameters:
+        md_str: str
+            The Markdown string in which special characters are to be escaped.
+
+    Returns:
+        escaped_md_str: str
+            The Markdown string with escaped special characters.
+    """
+    escaped_md_str = md_str
+    # escape special characters in md_str so that they are not interpreted as markdown
+    escaped_md_str = escaped_md_str.replace("_", "\_")
+    escaped_md_str = escaped_md_str.replace("*", "\*")
+    escaped_md_str = escaped_md_str.replace("#", "\#")
+    escaped_md_str = escaped_md_str.replace("-", "\-")
+    escaped_md_str = escaped_md_str.replace("+", "\+")
+    escaped_md_str = escaped_md_str.replace("|", "\|")
+    escaped_md_str = escaped_md_str.replace("{", "\{")
+    escaped_md_str = escaped_md_str.replace("}", "\}")
+    escaped_md_str = escaped_md_str.replace("[", "\[")
+    escaped_md_str = escaped_md_str.replace("]", "\]")
+    escaped_md_str = escaped_md_str.replace("(", "\(")
+    escaped_md_str = escaped_md_str.replace(")", "\)")
+    escaped_md_str = escaped_md_str.replace("!", "\!")
+    escaped_md_str = escaped_md_str.replace("`", "\`")
+    escaped_md_str = escaped_md_str.replace(".", "\.")
+    escaped_md_str = escaped_md_str.replace(">", "\>")
+    escaped_md_str = escaped_md_str.replace("<", "\<")
+    escaped_md_str = escaped_md_str.replace("~", "\~")
+    escaped_md_str = escaped_md_str.replace("^", "\^")
+    escaped_md_str = escaped_md_str.replace("$", "\$")
+    escaped_md_str = escaped_md_str.replace("?", "\?")
+    escaped_md_str = escaped_md_str.replace(":", "\:")
+    escaped_md_str = escaped_md_str.replace('"', '"')
+    escaped_md_str = escaped_md_str.replace("'", "\\'")
+    return escaped_md_str
+
+
 def func_doc_to_md(func):
     """
     Generate Markdown documentation for a Python function.
@@ -36,6 +77,10 @@ def func_doc_to_md(func):
     # Get the docstring of the function
     docstring = func.__doc__
 
+    # escape special characters in docstring so that they are not interpreted as markdown
+    if docstring:
+        docstring = excape_special_characters_in_md(docstring)
+
     # Get information about the function parameters and return values
     signature = inspect.signature(func)
     parameters = signature.parameters
@@ -51,7 +96,11 @@ def func_doc_to_md(func):
         description_lines = []
         doc_lines: list[str] = docstring.split("\n")
         for line in doc_lines:
-            if "Parameters:" in line or "Args:" in line or "Returns:" in line:
+            if (
+                excape_special_characters_in_md("Parameters:") in line
+                or excape_special_characters_in_md("Args:") in line
+                or excape_special_characters_in_md("Returns:") in line
+            ):
                 break
             else:
                 # Remove leading whitespace
@@ -76,59 +125,77 @@ def func_doc_to_md(func):
     if description_str:
         md_lines.append(f"{description_str}\n")
 
-    # Add parameters section
-    md_lines.append("### Parameters\n")
-    for param_name, param in parameters.items():
-        # Add parameter name
-        param_name_line = f"- **{param_name}**:"
-        # search for line for param in docstring
-        if docstring:
-            doc_lines: list[str] = docstring.split("\n")
-            for line_idx, line in enumerate(doc_lines):
-                if f"{param_name}:" in line:
-                    # if "parameter name:" is found, add the rest of the line to the parameter name line
-                    param_name_line += f" {line.split(f'{param_name}:')[1].strip()}"
-                    break
-        # Add parameter name line
-        md_lines.append(f"{param_name_line}<br>")
-        # everything in docstring after the line containing "parameter name:" and before the next line containing "parameter name:" is the description of the parameter
-        param_description_str = None
-        if docstring:
-            param_description_lines = []
-            doc_lines: list[str] = docstring.split("\n")
-            for line in doc_lines[line_idx + 1 :]:
-                # if "Parameters:" or "Args:" or "Returns:" or any parameter name + ":" from parameters.keys() is found, stop adding lines to the parameter description
-                if (
-                    "Parameters:" in line
-                    or "Args:" in line
-                    or "Returns:" in line
-                    or any(
-                        [param_name + ":" in line for param_name in parameters.keys()]
-                    )
-                ):
-                    break
-                else:
-                    # Remove leading whitespace
-                    line = line.strip()
-                    # Add line to param_description_lines
-                    param_description_lines.append(f"{line}")
-            # Combine the lines of the description into a single string
-            param_description_str = "\n".join(param_description_lines)
-            # Remove leading and trailing line breaks
-            param_description_str = param_description_str.strip()
-            # Again split the description into lines and add 4 spaces and md line breaks
-            param_description_lines = []
-            for line in param_description_str.split("\n"):
-                param_description_lines.append(f"    {line}<br>")
-            param_description_str = "\n".join(param_description_lines)
-        # Add parameter description if available
-        if param_description_str:
-            md_lines.append(f"{param_description_str}\n")
-        else:
-            md_lines.append("\n")
+    # If "Parameters:" is found in docstring, add the Parameters section
+    if docstring and excape_special_characters_in_md("Parameters:") in docstring:
+        # Add Parameters section
+        md_lines.append("### Parameters\n")
+        # search for lines containing colon in docstring after the line containing "Parameters:"
+        # these lines are the return values
+        # the lines after each return value are the return value descriptions of this return value
+        doc_lines: list[str] = docstring.split("\n")
+        # get the line idx of the line containing "Parameters:"
+        for line_idx, line in enumerate(doc_lines):
+            if excape_special_characters_in_md("Parameters:") in line:
+                break
+        parameters_line_idx = line_idx
+        for param_name, param in parameters.items():
+            # Add parameter name
+            param_name_line = f"- **{param_name}**:"
+            # search for line for param in docstring
+            if docstring:
+                doc_lines: list[str] = docstring.split("\n")
+                for line_idx, line in enumerate(doc_lines[parameters_line_idx + 1 :]):
+                    if excape_special_characters_in_md(f"{param_name}:") in line:
+                        # if "parameter name:" is found, add the rest of the line to the parameter name line
+                        right_part_of_line = line.split(
+                            excape_special_characters_in_md(f"{param_name}:")
+                        )[1].strip()
+                        param_name_line += f" {right_part_of_line}"
+                        break
+            # Add parameter name line
+            md_lines.append(f"{param_name_line}<br>")
+            # everything in docstring after the line containing "parameter name:" and before the next line containing "parameter name:" is the description of the parameter
+            param_description_str = None
+            if docstring:
+                param_description_lines = []
+                doc_lines: list[str] = docstring.split("\n")
+                for line in doc_lines[parameters_line_idx + 1 + line_idx + 1 :]:
+                    # if "Parameters:" or "Args:" or "Returns:" or any parameter name + ":" from parameters.keys() is found, stop adding lines to the parameter description
+                    if (
+                        excape_special_characters_in_md("Parameters:") in line
+                        or excape_special_characters_in_md("Args:") in line
+                        or excape_special_characters_in_md("Returns:") in line
+                        or any(
+                            [
+                                excape_special_characters_in_md(f"{param_name}:")
+                                in line
+                                for param_name in parameters.keys()
+                            ]
+                        )
+                    ):
+                        break
+                    else:
+                        # Remove leading whitespace
+                        line = line.strip()
+                        # Add line to param_description_lines
+                        param_description_lines.append(f"{line}")
+                # Combine the lines of the description into a single string
+                param_description_str = "\n".join(param_description_lines)
+                # Remove leading and trailing line breaks
+                param_description_str = param_description_str.strip()
+                # Again split the description into lines and add 4 spaces and md line breaks
+                param_description_lines = []
+                for line in param_description_str.split("\n"):
+                    param_description_lines.append(f"    {line}<br>")
+                param_description_str = "\n".join(param_description_lines)
+            # Add parameter description if available
+            if param_description_str:
+                md_lines.append(f"{param_description_str}\n")
+            else:
+                md_lines.append("\n")
 
     # If "Returns:" is found in docstring, add the Retruns section
-    if docstring and "Returns:" in docstring:
+    if docstring and excape_special_characters_in_md("Returns:") in docstring:
         # Add returns section
         md_lines.append("### Returns\n")
         # search for lines containing colon in docstring after the line containing "Returns:"
@@ -137,17 +204,21 @@ def func_doc_to_md(func):
         doc_lines: list[str] = docstring.split("\n")
         # get the line idx of the line containing "Returns:"
         for line_idx, line in enumerate(doc_lines):
-            if "Returns:" in line:
+            if excape_special_characters_in_md("Returns:") in line:
                 break
         returns_line_idx = line_idx
         # iterate over the lines after the line containing "Returns:"
         for line_idx, line in enumerate(doc_lines[returns_line_idx + 1 :]):
             # if line contains colon, it is a return value -> add it to the markdown documentation
-            if ":" in line:
+            if excape_special_characters_in_md(":") in line:
                 # get the return value name
-                return_value_name = line.split(":")[0].strip()
+                return_value_name = line.split(excape_special_characters_in_md(":"))[
+                    0
+                ].strip()
                 # get the return value type hint
-                return_value_description = line.split(":")[1].strip()
+                return_value_description = line.split(
+                    excape_special_characters_in_md(":")
+                )[1].strip()
                 # add both to the markdown documentation
                 md_lines.append(
                     f"- **{return_value_name}**: {return_value_description}<br>"
@@ -159,7 +230,7 @@ def func_doc_to_md(func):
                 for line_idx2, line2 in enumerate(
                     doc_lines[returns_line_idx + 1 + line_idx + 1 :]
                 ):
-                    if ":" in line2:
+                    if excape_special_characters_in_md(":") in line2:
                         break
                     else:
                         # Remove leading whitespace
@@ -231,9 +302,9 @@ def func_list_to_md_file(md_file_name, func_list, title="", description=""):
 
     # create a string containing a header containing title, a general description and table of contents
     # split description into lines and remove leading and trailing whitespace
-    description_lines = [line.strip() for line in description.split("\n")]
+    description_lines = [line.strip() + "<br>" for line in description.split("\n")]
     # combine the lines of the description into a single string, add markdown line breaks
-    description = "\n<br>".join(description_lines)
+    description = "\n".join(description_lines)
     # add title and description to header
     md_header = f"# {title}\n\n{description}\n## Table of Contents\n\n"
     for func in func_list:
