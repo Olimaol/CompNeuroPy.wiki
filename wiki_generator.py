@@ -386,7 +386,9 @@ if __name__ == "__main__":
             DBSstimulator.off,
         ],
         title="DBS Stimulator",
-        description="""This file contains the documentation for the functions of the DBSstimulator class
+        description="""This file contains the documentation for the functions of the DBSstimulator class.
+        For rate-coded models, the equations have to contain an equation for 'dmp/dt' which results in the activity r of the neuron.
+        For spiking models, onyl Izhikevich models are supported with an equation for 'dv/dt' and the reset 'v = c; u = u + d'.
         DBSstimulator can be imported from CompNeuroPy
         E.g.:
         from CompNeuroPy import DBSstimulator
